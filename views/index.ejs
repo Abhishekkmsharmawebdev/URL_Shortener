@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      width: 420px;
+      max-width: 95%;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .input-box {
+      margin-bottom: 20px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      background: rgba(255,255,255,0.85);
+      transition: 0.3s;
+    }
+
+    .input-box input:focus {
+      background: #fff;
+      box-shadow: 0px 0px 10px rgba(102,126,234,0.6);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px;
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(56,249,215,0.5);
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      font-size: 15px;
+      color: #fff;
+      display: none;
+      animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result a {
+      color: #00ffcc;
+      text-decoration: none;
+      font-weight: bold;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      margin-top: 10px;
+      background: #ff7eb3;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .copy-btn:hover {
+      background: #ff4e91;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- <div class="container">
+    <h1>🔗 Stylish URL Shortener</h1>
+    <form action="/short" method="post">
+
+   <div class="input-box">
+      <input type="text" id="longUrl" name="longUrl" placeholder="Enter your long URL here" required>
+    </div>
+    <button class="btn" >Shorten URL</button>
+    </form>
+    
+ <% if(shortUrl) { %>
+   <div class="result" id="resultBox">
+      Shortened URL: <a href="<%= shortUrl %>" id="shortLink" target="_blank" />
+      <br>
+      <button class="copy-btn" onclick="copyLink()">📋 Copy</button>
+ <%= shortUrl %>   </div> <% } %>
+  </div> -->
+
+
+  <div class="container">
+    <h1>
+        URL Shortener Project
+    </h1>
+<form action="/short" method="post">
+
+   <div class="input-box">
+      <input type="text" id="longUrl" name="longUrl" placeholder="Enter your long URL here" required>
+    </div>
+<button  class="btn" type="submit">Shorten URL</button>
+
+</form>
+
+<% if(shortUrl) { %>
+    <p>Short URL : <a href="<%= shortUrl %>" target="_blank"
+        />
+<%= shortUrl %></p>  <% } %>
+  </div>
+</body>
+</html>
